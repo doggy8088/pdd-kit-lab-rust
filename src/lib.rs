@@ -28,7 +28,7 @@ pub fn checkout(subtotal: u64, coupon: u64) -> (q: Quote)
         q.payable < 500 ==> q.fee == 50,
 {
     let payable = subtotal.saturating_sub(coupon);
-    let fee = shipping_fee(subtotal);
+    let fee = shipping_fee(payable);
     Quote { payable, fee }
 }
 
