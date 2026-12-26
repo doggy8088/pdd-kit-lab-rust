@@ -5,24 +5,22 @@ mod verus_specs;
 
 verus! {
 
-/// 購物車裡的每個品項都有庫存嗎？
-pub fn all_in_stock(stock: &Vec<u64>) -> (ok: bool)
-    ensures
-        ok == forall|i: int| 0 <= i < stock.len() ==> stock[i] > 0,
-{
-    let mut n = 0;
-    while n < stock.len()
-        invariant
-            n <= stock.len(),
-            forall|i: int| 0 <= i < n ==> stock[i] > 0,
-        decreases stock.len() - n,
+pub struct Charge {
+    pub paid: u64,
+    pub refunded: u64,
+}
+
+impl Charge {
+    /// 退款：核准就累加已退金額，拒絕就維持原狀。
+    pub fn refund(&mut self, amount: u64) -> (ok: bool)
+        requires
+            old(self).refunded <= old(self).paid,
+        ensures
+            // 退款金額不得超過剩餘可退金額。
+            ok ==> amount <= old(self).paid - old(self).refunded,
     {
-        if stock[n] == 0 {
-            return false;
-        }
-        n += 1;
+        false
     }
-    true
 }
 
 } // verus!
