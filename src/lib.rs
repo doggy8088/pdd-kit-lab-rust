@@ -15,3 +15,21 @@ pub fn shipping_fee(total: u64) -> (fee: u64)
 }
 
 } // verus!
+
+#[cfg(test)]
+mod spots {
+    use super::*;
+    use vstd::pervasive::runtime_assert;
+    use vstd::prelude::*;
+
+    verus! {
+
+    /// pdd_spot: 剛好 500 元免運。
+    #[test]
+    fn spot_exactly_500_ships_free() {
+        let fee = shipping_fee(500);
+        runtime_assert(fee == 0);
+    }
+
+    } // verus!
+}

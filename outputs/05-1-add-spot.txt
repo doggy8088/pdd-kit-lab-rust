@@ -1,0 +1,8 @@
+$ cargo verus verify --tests
+error: precondition not satisfied
+   --> src/lib.rs:31:9
+    |
+ 31 |         runtime_assert(fee == 0);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+verification results:: 1 verified, 1 errors
