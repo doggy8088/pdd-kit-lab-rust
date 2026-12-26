@@ -1,0 +1,3 @@
+$ node .github/pdd-kit/trust-gate.mjs verus --crate .
+justified  external_body shipping::coupon_amount  src/lib.rs:19  // TRUSTED: 折價券服務保證單張折抵不超過 1,000 元，由整合測試檢查。
+trust account: justified
