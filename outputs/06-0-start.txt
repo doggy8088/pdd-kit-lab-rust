@@ -1,0 +1,12 @@
+$ pdd-kit tool verus mutate --kind code --work /tmp/pdd-mut-weak --out /tmp/pdd-mut-weak.json src/lib.rs
+MUTATION code: 7 mutants of 7 sites, 3 killed, 3 survived, 1 unviable; score 50% before any equivalent is confirmed.
+Survivors (each is a behavior nothing the check ran noticed, or an equivalent mutant):
+  src/lib.rs:relational@14:14  src/lib.rs:14
+    - if total >= 500 { 0 } else { 50 }
+    + if total > 500 { 0 } else { 50 }
+  src/lib.rs:constant@14:17.1  src/lib.rs:14
+    - if total >= 500 { 0 } else { 50 }
+    + if total >= 501 { 0 } else { 50 }
+  src/lib.rs:constant@14:17.2  src/lib.rs:14
+    - if total >= 500 { 0 } else { 50 }
+    + if total >= 499 { 0 } else { 50 }
