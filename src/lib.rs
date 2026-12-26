@@ -14,6 +14,7 @@ pub fn shipping_fee(total: u64) -> (fee: u64)
 }
 
 /// 向折價券服務查詢折抵金額。
+// TRUSTED: 折價券服務保證單張折抵不超過 1,000 元，由整合測試檢查。
 #[verifier::external_body]
 pub fn coupon_amount(code: u64) -> (off: u64)
     ensures
