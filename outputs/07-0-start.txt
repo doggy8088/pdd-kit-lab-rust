@@ -1,0 +1,6 @@
+$ cargo verus verify
+verification results:: 2 verified, 0 errors
+
+$ pdd-kit tool verus trust --crate .
+MISSING    external_body shipping::coupon_amount  src/lib.rs:18  (no "// TRUSTED: <why>" in the comments directly above it)
+trust account: 1 problem(s): read the lines above
