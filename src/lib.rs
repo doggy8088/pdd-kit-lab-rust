@@ -5,33 +5,13 @@ mod verus_specs;
 
 verus! {
 
-pub struct Charge {
-    pub paid: u64,
-    pub refunded: u64,
-}
-
-impl Charge {
-    /// 退款：核准就累加已退金額，拒絕就維持原狀。
-    pub fn refund(&mut self, amount: u64) -> (ok: bool)
-        requires
-            old(self).refunded <= old(self).paid,
-        ensures
-            // 核准，若且唯若金額不超過剩餘可退金額。
-            ok == (amount <= old(self).paid - old(self).refunded),
-            // 核准：已退金額增加這次的金額。
-            ok ==> final(self).refunded == old(self).refunded + amount,
-            // 拒絕：已退金額不變。
-            !ok ==> final(self).refunded == old(self).refunded,
-            // 已付金額永遠不變。
-            final(self).paid == old(self).paid,
-    {
-        if amount <= self.paid - self.refunded {
-            self.refunded = self.refunded + amount;
-            true
-        } else {
-            false
-        }
-    }
+/// 運費規則：滿 500 元免運，否則運費 50 元。
+pub fn shipping_fee(total: u64) -> (fee: u64)
+    ensures
+        // 運費只會是 0 元或 50 元。
+        fee == 0 || fee == 50,
+{
+    if total >= 500 { 0 } else { 50 }
 }
 
 } // verus!
