@@ -1,0 +1,2 @@
+$ pdd-kit tool verus trust-gate --check
+./.github/pdd-kit/trust-gate.mjs is the current trust gate for verus.

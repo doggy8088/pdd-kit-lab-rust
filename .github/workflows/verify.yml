@@ -1,0 +1,48 @@
+name: 證明檢查
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PDD_KIT_VERSION: 0.0.18
+
+jobs:
+  verify:
+    name: 測試、驗證與 trust gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 安裝 PDD Kit
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/githubnext/pdd-kit/main/scripts/install.sh |
+            bash -s -- --version "$PDD_KIT_VERSION" --minimal
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: 安裝 Rust 與 Verus
+        run: pdd-kit tool verus install
+
+      - name: 執行測試
+        run: |
+          eval "$(pdd-kit tool env)"
+          cargo test
+
+      - name: 驗證規格與 SPOT
+        run: |
+          eval "$(pdd-kit tool env)"
+          cargo verus verify --tests
+
+      - name: 執行 trust gate
+        run: |
+          eval "$(pdd-kit tool env)"
+          node .github/pdd-kit/trust-gate.mjs verus --crate .
+
+      - name: 確認 trust gate 檔案沒有過期
+        run: pdd-kit tool verus trust-gate --check
