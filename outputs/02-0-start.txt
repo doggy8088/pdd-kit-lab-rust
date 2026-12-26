@@ -1,0 +1,10 @@
+$ cargo verus verify
+error: postcondition not satisfied
+  --> src/lib.rs:28:9
+   |
+28 |         q.payable < 500 ==> q.fee == 50,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+32 |     Quote { payable, fee }
+   |     ---------------------- at the end of the function body
+verification results:: 1 verified, 1 errors
