@@ -1,0 +1,10 @@
+$ cargo verus verify
+error: postcondition not satisfied
+  --> src/lib.rs:11:9
+   |
+11 |         ok == forall|i: int| 0 <= i < stock.len() ==> stock[i] > 0,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+22 |     true
+   |     ---- at the end of the function body
+verification results:: 1 verified, 1 errors
