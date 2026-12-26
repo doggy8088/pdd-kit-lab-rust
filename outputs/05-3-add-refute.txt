@@ -1,0 +1,11 @@
+$ cargo verus verify --tests
+verification results:: 2 verified, 0 errors
+
+$ RUSTFLAGS='--cfg pdd_refute="exactly_500_pays"' cargo verus verify --tests
+error: precondition not satisfied
+   --> src/lib.rs:41:9
+    |
+ 41 |         runtime_assert(fee == 50);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+verification results:: 2 verified, 1 errors

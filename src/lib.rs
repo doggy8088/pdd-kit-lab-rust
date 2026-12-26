@@ -33,5 +33,13 @@ mod spots {
         runtime_assert(fee == 0);
     }
 
+    /// pdd_refute: 剛好 500 元不該收運費。
+    #[cfg(pdd_refute = "exactly_500_pays")]
+    #[test]
+    fn refute_exactly_500_pays() {
+        let fee = shipping_fee(500);
+        runtime_assert(fee == 50);
+    }
+
     } // verus!
 }
