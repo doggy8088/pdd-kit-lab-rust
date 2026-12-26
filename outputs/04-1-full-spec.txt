@@ -1,0 +1,12 @@
+$ cargo verus verify
+error: postcondition not satisfied
+  --> src/lib.rs:20:13
+   |
+20 |               ok == (amount <= old(self).paid - old(self).refunded),
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+27 | /     {
+28 | |         false
+29 | |     }
+   | |_____- at the end of the function body
+verification results:: 0 verified, 1 errors

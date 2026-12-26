@@ -16,8 +16,14 @@ impl Charge {
         requires
             old(self).refunded <= old(self).paid,
         ensures
-            // 退款金額不得超過剩餘可退金額。
-            ok ==> amount <= old(self).paid - old(self).refunded,
+            // 核准，若且唯若金額不超過剩餘可退金額。
+            ok == (amount <= old(self).paid - old(self).refunded),
+            // 核准：已退金額增加這次的金額。
+            ok ==> final(self).refunded == old(self).refunded + amount,
+            // 拒絕：已退金額不變。
+            !ok ==> final(self).refunded == old(self).refunded,
+            // 已付金額永遠不變。
+            final(self).paid == old(self).paid,
     {
         false
     }
