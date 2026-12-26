@@ -12,6 +12,9 @@ pub fn all_in_stock(stock: &Vec<u64>) -> (ok: bool)
 {
     let mut n = 0;
     while n < stock.len()
+        invariant
+            n <= stock.len(),
+            forall|i: int| 0 <= i < n ==> stock[i] > 0,
         decreases stock.len() - n,
     {
         if stock[n] == 0 {
