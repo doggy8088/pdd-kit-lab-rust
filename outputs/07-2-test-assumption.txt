@@ -1,0 +1,7 @@
+$ cargo test
+test coupon_never_exceeds_1000 ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+$ pdd-kit tool verus trust --crate .
+justified  external_body shipping::coupon_amount  src/lib.rs:19  // TRUSTED: 折價券服務保證單張折抵不超過 1,000 元，由整合測試檢查。
+trust account: justified
