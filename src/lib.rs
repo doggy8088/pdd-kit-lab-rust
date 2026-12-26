@@ -13,7 +13,7 @@ pub fn shipping_fee(total: u64) -> (fee: u64)
         // 未滿 500 元，運費 50 元。
         total < 500 ==> fee == 50,
 {
-    if total > 500 { 0 } else { 50 }
+    if total >= 500 { 0 } else { 50 }
 }
 
 } // verus!
@@ -30,5 +30,10 @@ mod tests {
     #[test]
     fn above_threshold_is_free() {
         assert_eq!(shipping_fee(501), 0);
+    }
+
+    #[test]
+    fn exactly_at_threshold_is_free() {
+        assert_eq!(shipping_fee(500), 0);
     }
 }
