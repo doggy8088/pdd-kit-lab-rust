@@ -1,0 +1,6 @@
+# Verus 0.2026.11.29 需要這個版本的 Rust。
+# 電腦已經裝過 rustup 時，會依照這個檔案自動下載；沒有的話，PDD Kit 會使用自己安裝的版本。
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"
+components = ["rust-src"]

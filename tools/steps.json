@@ -1,0 +1,272 @@
+{
+  "setup": "",
+  "steps": [
+    {
+      "tag": "01-0-start",
+      "title": "起點，測試全部通過的運費函式",
+      "run": [
+        {
+          "cmd": "cargo test",
+          "match": "2 passed; 0 failed",
+          "fails": false
+        },
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 1 verified, 0 errors",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "01-1-write-spec",
+      "title": "把運費規則寫成規格",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 0 verified, 1 errors",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "01-2-fix-boundary",
+      "title": "修正剛好 500 元的運費",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 1 verified, 0 errors",
+          "fails": false
+        },
+        {
+          "cmd": "cargo test",
+          "match": "3 passed; 0 failed",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "02-0-start",
+      "title": "起點，折價券讓運費算錯",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 1 verified, 1 errors",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "02-1-fix-checkout",
+      "title": "改用折抵後的金額計算運費",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 2 verified, 0 errors",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "03-0-start",
+      "title": "起點，正確的迴圈無法通過驗證",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 1 verified, 1 errors",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "03-1-add-invariant",
+      "title": "用不變量說明迴圈的進度",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 2 verified, 0 errors",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "04-0-start",
+      "title": "起點，拒絕所有退款也能通過驗證",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 1 verified, 0 errors",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "04-1-full-spec",
+      "title": "把退款規格寫成雙向",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 0 verified, 1 errors",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "04-2-implement",
+      "title": "實作退款邏輯",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 0 verified, 1 errors",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "04-3-fix-overflow",
+      "title": "用減法避開溢位",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 1 verified, 0 errors",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "05-0-start",
+      "title": "起點，程式正確但規格太鬆",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 1 verified, 0 errors",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "05-1-add-spot",
+      "title": "用具體答案檢查規格",
+      "run": [
+        {
+          "cmd": "cargo verus verify --tests",
+          "match": ":: 1 verified, 1 errors",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "05-2-complete-spec",
+      "title": "補齊規格讓 SPOT 通過",
+      "run": [
+        {
+          "cmd": "cargo verus verify --tests",
+          "match": ":: 2 verified, 0 errors",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "05-3-add-refute",
+      "title": "加上一定要失敗的反向 SPOT",
+      "run": [
+        {
+          "cmd": "cargo verus verify --tests",
+          "match": ":: 2 verified, 0 errors",
+          "fails": false
+        },
+        {
+          "cmd": "RUSTFLAGS='--cfg pdd_refute=\"exactly_500_pays\"' cargo verus verify --tests",
+          "match": ":: 2 verified, 1 errors",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "06-0-start",
+      "title": "起點，過鬆的規格放過三個突變",
+      "run": [
+        {
+          "cmd": "pdd-kit tool verus mutate --kind code --work /tmp/pdd-mut-weak --out /tmp/pdd-mut-weak.json src/lib.rs",
+          "match": "3 killed, 3 survived",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "06-1-complete-spec",
+      "title": "補齊規格，抓到全部突變",
+      "run": [
+        {
+          "cmd": "pdd-kit tool verus mutate --kind code --work /tmp/pdd-mut-full --out /tmp/pdd-mut-full.json src/lib.rs",
+          "match": "6 killed, 0 survived",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "07-0-start",
+      "title": "起點，沒有說明理由的假設",
+      "run": [
+        {
+          "cmd": "cargo verus verify",
+          "match": ":: 2 verified, 0 errors",
+          "fails": false
+        },
+        {
+          "cmd": "pdd-kit tool verus trust --crate .",
+          "match": "1 problem(s)",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "07-1-justify",
+      "title": "寫下信任的理由",
+      "run": [
+        {
+          "cmd": "pdd-kit tool verus trust --crate .",
+          "match": "trust account: justified",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "07-2-test-assumption",
+      "title": "用整合測試檢查假設",
+      "run": [
+        {
+          "cmd": "cargo test",
+          "match": "1 passed; 0 failed",
+          "fails": false
+        },
+        {
+          "cmd": "pdd-kit tool verus trust --crate .",
+          "match": "trust account: justified",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "08-1-trust-gate",
+      "title": "產生 CI 使用的 trust gate",
+      "run": [
+        {
+          "cmd": "node .github/pdd-kit/trust-gate.mjs verus --crate .",
+          "match": "trust account: justified",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "08-2-github-actions",
+      "title": "每次修改都重新驗證",
+      "run": [
+        {
+          "cmd": "pdd-kit tool verus trust-gate --check",
+          "match": "is the current trust gate for verus",
+          "fails": false
+        }
+      ]
+    }
+  ]
+}
