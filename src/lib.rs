@@ -8,8 +8,10 @@ verus! {
 /// 運費規則：滿 500 元免運，否則運費 50 元。
 pub fn shipping_fee(total: u64) -> (fee: u64)
     ensures
-        // 運費只會是 0 元或 50 元。
-        fee == 0 || fee == 50,
+        // 滿 500 元免運。
+        total >= 500 ==> fee == 0,
+        // 未滿 500 元，運費 50 元。
+        total < 500 ==> fee == 50,
 {
     if total >= 500 { 0 } else { 50 }
 }

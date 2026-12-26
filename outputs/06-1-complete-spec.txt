@@ -1,0 +1,2 @@
+$ pdd-kit tool verus mutate --kind code --work /tmp/pdd-mut-full --out /tmp/pdd-mut-full.json src/lib.rs
+MUTATION code: 7 mutants of 7 sites, 6 killed, 0 survived, 1 unviable; score 100% before any equivalent is confirmed.
