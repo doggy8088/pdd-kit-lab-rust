@@ -25,7 +25,7 @@ impl Charge {
             // 已付金額永遠不變。
             final(self).paid == old(self).paid,
     {
-        if self.refunded + amount <= self.paid {
+        if amount <= self.paid - self.refunded {
             self.refunded = self.refunded + amount;
             true
         } else {
