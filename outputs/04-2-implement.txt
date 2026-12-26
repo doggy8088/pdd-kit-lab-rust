@@ -1,0 +1,7 @@
+$ cargo verus verify
+error: possible arithmetic underflow/overflow
+  --> src/lib.rs:28:12
+   |
+28 |         if self.refunded + amount <= self.paid {
+   |            ^^^^^^^^^^^^^^^^^^^^^^
+verification results:: 0 verified, 1 errors
